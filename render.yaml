@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: collab-todo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run init-db && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false

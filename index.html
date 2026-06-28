@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>协同 To Do List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="login-view" id="loginView">
+    <form class="login-panel" id="loginForm">
+      <h1>协同 To Do List</h1>
+      <p>使用邮箱和密码进入团队任务工作台。</p>
+      <label for="loginEmail">邮箱</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+      <label for="loginPassword">密码</label>
+      <input id="loginPassword" type="password" placeholder="至少 8 位" autocomplete="current-password" />
+      <div class="login-extra" id="registerFields">
+        <label for="loginName">姓名</label>
+        <input id="loginName" type="text" placeholder="例如：张三" autocomplete="name" />
+      </div>
+      <button class="primary-btn" id="authSubmitBtn" type="submit">登录</button>
+      <button class="text-btn" id="toggleAuthBtn" type="button">还没有账号？注册</button>
+    </form>
+  </section>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar">
+      <section class="brand">
+        <h1>协同 To Do List</h1>
+        <p>网页端多人协同任务清单，支持拆分子事项、多人执行和实时同步。</p>
+      </section>
+
+      <section class="current-user">
+        <div class="label">当前用户</div>
+        <div class="user-card">
+          <strong id="currentUserName">未登录</strong>
+          <span id="currentUserRole">成员</span>
+        </div>
+        <button class="secondary-btn" id="logoutBtn" type="button">退出登录</button>
+      </section>
+
+      <section class="current-user">
+        <label class="label" for="newMember">添加成员</label>
+        <input id="newMember" type="text" placeholder="输入成员姓名" />
+        <input id="newMemberEmail" type="email" placeholder="成员邮箱" />
+        <input id="newMemberPassword" type="password" placeholder="初始密码，至少 8 位" />
+        <button class="secondary-btn" id="addMemberBtn" type="button">添加成员</button>
+        <div class="permission-note" id="memberPermissionNote">仅管理员可添加成员</div>
+      </section>
+
+      <section>
+        <div class="label member-title">团队成员</div>
+        <div class="member-list" id="memberList"></div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2>任务工作台</h2>
+          <p>新建大事项后，可以继续向下拆成小事项；每条任务会记录创建人，并可以指定一个或多个执行人。</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="totalCount">0</b><span>全部事项</span></div>
+          <div class="stat"><b id="openCount">0</b><span>进行中</span></div>
+          <div class="stat"><b id="doneCount">0</b><span>已完成</span></div>
+        </div>
+      </header>
+
+      <form class="composer" id="taskForm">
+        <div class="field">
+          <label for="taskTitle">新建 To do 事项</label>
+          <input id="taskTitle" type="text" placeholder="例如：完成产品发布计划" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="taskAssignees">执行人</label>
+          <select id="taskAssignees" multiple size="3"></select>
+        </div>
+        <button class="primary-btn" type="submit">新建事项</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" aria-label="任务筛选">
+          <button class="filter-btn active" data-filter="all" type="button">全部</button>
+          <button class="filter-btn" data-filter="open" type="button">进行中</button>
+          <button class="filter-btn" data-filter="done" type="button">已完成</button>
+          <button class="filter-btn" data-filter="mine" type="button">我的执行</button>
+        </div>
+        <div class="hint">子事项会自动缩进；完成后整行置灰。</div>
+      </div>
+
+      <section class="task-list" id="taskList" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

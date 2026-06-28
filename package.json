@@ -1,0 +1,16 @@
+{
+  "name": "collab-todo-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A collaborative web to-do list app with PostgreSQL persistence and password auth.",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node scripts/init-db.js"
+  },
+  "dependencies": {
+    "pg": "^8.12.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
